@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DC Footer Gap Fix
 // @namespace    http://tampermonkey.net/
-// @version      1.0
+// @version      1.1
 // @match        *://gall.dcinside.com/*
 // @author       JKAKK
 // @grant        none
@@ -24,7 +24,6 @@
             pointer-events: none !important;
         }
     `;
-    (document.head || document.documentElement).appendChild(style);
 
     const hideRails = () => {
         for (const el of document.querySelectorAll(".stickyunit_rail"))
@@ -34,11 +33,22 @@
         }
     };
 
-    hideRails();
     const observer = new MutationObserver(hideRails);
-    observer.observe(document.body || document.documentElement, {
-        childList: true,
-        subtree: true
-    });
+
+    function beginPlay()
+    {
+        (document.head || document.documentElement).appendChild(style);
+        
+        hideRails();
+        
+        observer.observe(document.body || document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+
+
+    beginPlay();
 })();
 // ==/UserScript==
